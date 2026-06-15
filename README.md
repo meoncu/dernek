@@ -192,3 +192,24 @@ npm run start
 - [x] İstatistik kartları
 - [x] PWA install butonu (destekli cihazlarda)
 - [x] Mobil öncelikli responsive tasarım
+
+---
+
+## Kumbara Takip ve GIS Saha Operasyonu
+
+Bu repo artık dernek/vakıf bağış kumbaraları için Google bağımsız bir GIS ve saha operasyon mimarisi iskeleti de içerir.
+
+### Yeni Çıktılar
+
+- Kurumsal sistem mimarisi, modüller, ER diagram, API tasarımı, rota yaklaşımı ve deployment planı: [`docs/kumbara-platform-architecture.md`](docs/kumbara-platform-architecture.md)
+- Supabase + PostgreSQL + PostGIS migration dosyası: [`supabase/migrations/202606150001_kumbara_platform.sql`](supabase/migrations/202606150001_kumbara_platform.sql)
+- Web harita operasyon ekranı prototipi: [`src/app/kumbara/page.tsx`](src/app/kumbara/page.tsx)
+- Ortak domain tipleri ve görev planlama use-case iskeleti: [`src/features/kumbara`](src/features/kumbara)
+- Expo mobil offline saha senkronizasyon iskeleti: [`apps/mobile/src/features/field-ops/offlineSync.ts`](apps/mobile/src/features/field-ops/offlineSync.ts)
+
+### Harita ve Rota Prensipleri
+
+- Google Maps kullanılmaz; MapLibre GL JS + OpenStreetMap tile kaynakları hedeflenir.
+- Türkiye adres araması Nominatim/Pelias, rota optimizasyonu OSRM/GraphHopper adapter katmanlarıyla soyutlanır.
+- Büyük veri için PostGIS spatial index, viewport bazlı GeoJSON, clustering, heatmap ve layer filtreleri kullanılır.
+- Mobil saha uygulaması offline-first çalışır ve internet geldiğinde idempotent `clientEventId` ile senkronize olur.
